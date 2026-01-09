@@ -20,16 +20,32 @@ public class CatapultLauncher : MonoBehaviour
 
     private GameObject currentProjectile;
 
+    public float chargeValue = 0f;
+    public float incrementStep = 0.1f;
+
+
     void Update()
     {
         if (!isLaunching &&
-           (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
+           (Input.GetMouseButtonDown(0)))
         {
-            StartCoroutine(RotateAndLaunch());
+            StartCoroutine(StartLaunch());
+
+        }
+
+        if (isLaunching)
+        {
+            chargeValue = Mathf.Clamp(chargeValue + incrementStep * (Time.deltaTime * 10) ,0f,1f);
+        }
+
+        if (isLaunching &&
+   (Input.GetMouseButtonUp(0)))
+        {
+            StartCoroutine(EndLaunch());
         }
     }
 
-    IEnumerator RotateAndLaunch()
+    IEnumerator StartLaunch()
     {
         isLaunching = true;
 
@@ -40,6 +56,14 @@ public class CatapultLauncher : MonoBehaviour
         // Small delay for visual clarity
        yield return new WaitForSeconds(0.2f);
 
+
+
+    }
+
+    IEnumerator EndLaunch()
+    {
+        yield return new WaitForSeconds(0.2f);
+
         // 2️⃣ Rotate forward (release)
         yield return RotateToAngle(maxAngle);
 
@@ -49,7 +73,7 @@ public class CatapultLauncher : MonoBehaviour
         isLaunching = false;
     }
 
-    IEnumerator RotateToAngle(float targetAngle)
+        IEnumerator RotateToAngle(float targetAngle)
     {
         while (Mathf.Abs(NormalizeAngle(transform.localEulerAngles.y) - targetAngle) > 0.5f)
         {
@@ -90,15 +114,16 @@ public class CatapultLauncher : MonoBehaviour
         Rigidbody rb = currentProjectile.GetComponent<Rigidbody>();
         rb.isKinematic = false;
         // v = u + at
-        float finalVelocity = initialVelocity + ((rotationSpeed/3) * timeApplied);
+        float finalVelocity = initialVelocity + ((rotationSpeed/3) * timeApplied * chargeValue);
 
-        Vector3 launchDirection = spawnPoint.right;
+        Vector3 launchDirection = (-spawnPoint.forward * 0.5f) + spawnPoint.right;
 
         rb.AddForce(launchDirection * finalVelocity, ForceMode.Impulse);
 
-        Destroy(currentProjectile, 3);
+        Destroy(currentProjectile, 7);
 
         currentProjectile = null;
+        chargeValue = 0f;
     }
 
     // Fix Unity's 0–360 angle issue

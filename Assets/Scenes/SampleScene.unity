@@ -122,6 +122,55 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &136219068
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136219070}
+  - component: {fileID: 136219069}
+  m_Layer: 0
+  m_Name: Wave Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &136219069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136219068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3469663397ef3c46b044d9a51dbac0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyPrefab: {fileID: 5382554662899518771, guid: 2f0582bf07e9c034a9e8082b9aedb0c9, type: 3}
+  spawnPoint: {fileID: 136219070}
+  enemiesPerWave: 010000000100000001000000
+  spawnDelay: 0.8
+  waveDelay: 3
+--- !u!4 &136219070
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136219068}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.538, z: -28.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +366,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 6.1416597}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -490,13 +539,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1037213786}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.12255835, y: -0.6964047, z: 0.122558385, w: 0.6964047}
-  m_LocalPosition: {x: 6.14, y: 3.48, z: -3.2398534e-15}
+  m_LocalRotation: {x: 0, y: 0.9848653, z: -0.17332156, w: 0}
+  m_LocalPosition: {x: 0, y: 4.41, z: 6.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 19.962, y: -90, z: 0}
+  m_LocalEulerAnglesHint: {x: 19.962, y: 180, z: 0}
 --- !u!1 &1344102438
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,7 +591,7 @@ GameObject:
   - component: {fileID: 1346081954}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: Catapult
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -566,7 +615,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5000001
+  m_Radius: 3
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
@@ -690,7 +739,9 @@ MonoBehaviour:
   timeApplied: 0.2
   minAngle: -20
   maxAngle: 20
-  rotationSpeed: 120
+  rotationSpeed: 200
+  chargeValue: 0
+  incrementStep: 0.1
 --- !u!65 &2035099133
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -771,3 +822,4 @@ SceneRoots:
   - {fileID: 924126867}
   - {fileID: 1346081957}
   - {fileID: 1037213789}
+  - {fileID: 136219070}
